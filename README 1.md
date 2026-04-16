@@ -1,8 +1,7 @@
 # SQL Pizza Sales Analysis Portfolio Project
 
 ## Overview
-This project analyzes a pizza sales dataset using **Microsoft SQL Server**. The goal is to answer practical business questions that a data analyst would typically solve in a real company environment, such as tracking revenue trends, identifying top-performing products, understanding customer ordering patterns, and using advanced SQL techniques like **CTEs**, **window functions**, **ranking**, and **time-based analysis**.
-
+This project analyzes a pizza sales dataset using **Microsoft SQL Server**. The goal is to answer practical business questions that a data analyst would typically solve in a real company environment, such as tracking revenue trends, identifying top-performing products, understanding customer ordering patterns, and using advanced SQL techniques.
 The project is built around four related tables:
 
 - `orders`
@@ -136,34 +135,6 @@ This project demonstrates the following SQL concepts in **SQL Server**:
 - What are the top 3 pizzas by revenue within each category?
 - How do all pizza names rank by revenue using `ROW_NUMBER`, `RANK`, and `DENSE_RANK`?
 
----
-
-## Example Base Join Used in the Project
-A reusable base join for this project looks like this:
-
-```sql
-SELECT
-    o.order_id,
-    CAST(o.[date] AS date) AS order_date,
-    CAST(o.[time] AS time) AS order_time,
-    od.order_details_id,
-    od.quantity,
-    p.pizza_id,
-    p.size,
-    p.price,
-    pt.pizza_type_id,
-    pt.name AS pizza_name,
-    pt.category,
-    pt.ingredients,
-    od.quantity * p.price AS line_revenue
-FROM orders AS o
-INNER JOIN order_details AS od
-    ON o.order_id = od.order_id
-INNER JOIN pizzas AS p
-    ON od.pizza_id = p.pizza_id
-INNER JOIN pizza_types AS pt
-    ON p.pizza_type_id = pt.pizza_type_id;
-```
 
 ---
 
@@ -180,7 +151,7 @@ FROM orders AS o
 INNER JOIN order_details AS od
     ON o.order_id = od.order_id
 INNER JOIN pizzas AS p
-    ON od.pizza_id = p.pizza_id;
+    ON od.pizza_id = p.pizza_id
 ```
 
 ---
@@ -222,7 +193,8 @@ SELECT
     category_rank
 FROM ranked
 WHERE category_rank <= 3
-ORDER BY category, category_rank, total_revenue DESC;
+ORDER BY category, category_rank, total_revenue DESC
+
 ```
 
 ---
@@ -257,28 +229,8 @@ SELECT
 FROM mom
 ORDER BY
     CASE WHEN prev_month_revenue IS NULL THEN 1 ELSE 0 END,
-    order_month;
+    order_month
 ```
-
----
-
-## Real-World Relevance
-This project reflects the kind of SQL work often required in real business settings:
-
-- building KPI reporting layers
-- analyzing sales performance
-- identifying top-performing products
-- monitoring operational demand by hour and weekday
-- building reusable analytical logic with joins and CTEs
-- using window functions for trend and ranking analysis
-
-These are common tasks for:
-
-- Data Analysts
-- BI Analysts
-- Reporting Analysts
-- Commercial Analysts
-- Product Analysts
 
 ---
 
@@ -291,23 +243,6 @@ This project demonstrates how SQL can be used not only to retrieve data, but als
 - perform advanced analytical calculations
 - structure portfolio-quality business analysis
 
-It also shows strong practical understanding of **SQL Server syntax**, especially for analytics use cases.
 
----
 
-## How to Use This Project
-1. Load the CSV files into SQL Server tables:
-   - `orders`
-   - `order_details`
-   - `pizzas`
-   - `pizza_types`
-2. Run the SQL queries step by step.
-3. Review outputs for KPI trends, product insights, and advanced ranking analysis.
-4. Use the results for dashboards, business presentations, or further portfolio development.
 
----
-
-## Author
-**SQL Portfolio Project by [Your Name]**
-
-This project was created as part of a portfolio to demonstrate intermediate to advanced SQL skills using a realistic sales dataset.
